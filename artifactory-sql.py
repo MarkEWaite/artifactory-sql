@@ -22,27 +22,27 @@ def parse_file(input_file, c):
         for line in f:
             line = line.strip()
             parts = line.split("|")
-            assert len(parts) == 7, line
+            assert len(parts) == 15, line
             date_timestamp_raw = parts[0]
             date_timestamp = datetime.datetime.strptime(
                 date_timestamp_raw, "%Y%m%d%H%M%S"
             ).timestamp()
             hash = parts[1]
-            request_time_ms = int(parts[2])
-            request_type = parts[3]
+            request_time_ms = int(parts[8]) # ????
+            request_type = parts[2]
             assert request_type in [
                 "UPLOAD",
                 "DOWNLOAD",
                 "REQUEST",
                 "REDIRECT",
             ], line
-            ip = parts[4]
-            resource = parts[5]
+            ip = parts[5]
+            resource = parts[6]
             resource_parts = resource.split(":", 1)
             assert len(resource_parts) == 2, line
             repo = resource_parts[0]
             path = resource_parts[1]
-            size_bytes = int(parts[6])
+            size_bytes = int(parts[8])
             c.execute(
                 "INSERT INTO logs VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                 (
