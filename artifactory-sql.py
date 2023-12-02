@@ -28,7 +28,7 @@ def parse_file(input_file, c):
                 date_timestamp_raw, "%Y%m%d%H%M%S"
             ).timestamp()
             hash = parts[1]
-            request_time_ms = int(parts[8]) # ????
+            request_time_ms = 0 # int(parts[8]) # ????
             request_type = parts[2]
             assert request_type in [
                 "UPLOAD",
